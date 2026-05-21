@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#13283a" />
+      <stop offset="100%" stop-color="#0b151f" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg)" />
+  <circle cx="150" cy="120" r="52" fill="#86a9bf" />
+  <path d="M62 264c10-50 43-83 88-83s78 33 88 83" fill="#86a9bf" />
+  <text
+    x="150"
+    y="286"
+    text-anchor="middle"
+    font-family="IBM Plex Mono, monospace"
+    font-size="18"
+    fill="#b8d2df"
+  >
+    sua foto
+  </text>
+</svg>

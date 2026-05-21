@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="scene">
+      <div id="workspace" class="workspace">
+        <section class="terminal-shell" aria-label="Terminal portfolio interativo">
+          <header class="titlebar">
+            <div class="traffic">
+              <span class="dot close"></span>
+              <span class="dot min"></span>
+              <span class="dot max"></span>
+            </div>
+            <!-- <p class="titlebar-title">gustavo@portfolio:~</p> -->
+          </header>
+
+          <div id="terminal-output" class="output" role="log" aria-live="polite">
+            <form id="terminal-form" class="prompt-line" autocomplete="off">
+              <label for="command-input" class="prompt"
+                ><span class="user">gustavo</span>@<span class="host">portfolio</span>:~$</label
+              >
+              <input
+                id="command-input"
+                name="command"
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="Digite um comando"
+                autofocus
+              />
+            </form>
+          </div>
+
+          <section class="quick-actions-wrap" aria-label="Comandos rapidos">
+            <p class="quick-label">Comandos rapidos:</p>
+            <div id="quick-actions" class="quick-actions"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
