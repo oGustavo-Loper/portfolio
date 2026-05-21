@@ -1,0 +1,73 @@
+{
+  "name": "Gustavo Loper",
+  "role": "Desenvolvedor Front-end",
+  "profile": {
+    "photo": "./assets/GustavoLoper.png",
+    "age": "25",
+    "location": "Brasil",
+    "focus": "Front-end / Linux / Performance",
+    "handle": "gustavo@portfolio",
+    "host": "NixOS Workstation",
+    "language": "PT-BR",
+    "study": "Engenharia de Computação 9º semestre",
+    "formacao": "Analise e Desenvolvimento de Sistemas"
+  },
+  "interests": [
+    "Nix / NixOS",
+    "Arduino / ESP32",
+    "Raspberry Pi"
+  ],
+  "experience": {
+    "years": "+5 anos",
+    "focus": "Front-end com React, Vue e SharePoint"
+  },
+  "skills": [
+    "JavaScript / TypeScript",
+    "React / Next.js",
+    "Node.js / NestJS / APIs REST",
+    "PostgreSQL",
+    "HTML / CSS",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "Nix-Config",
+      "desc": "Configuração do meu computador, utilizando flake.",
+      "language": "NIX",
+      "stack": "Nix",
+      "repo": "github.com/oGustavo-Loper/nix-config",
+      "status": "Em evolucao"
+    },
+    {
+      "name": "Terminal Portfolio",
+      "desc": "Portfolio interativo em formato de terminal Linux.",
+      "language": "JavaScript",
+      "stack": "HTML, CSS, JavaScript",
+      "repo": "github.com/oGustavo-Loper/portfolio",
+      "status": "Ativo"
+    },
+    {
+      "name": "Restauração de Orelhão",
+      "desc": "Restauração de telefone publico com Arduino, reaproveitando os sensores originais do aparelho, display, teclado matricial, DFPlayer e leitor de cartão.",
+      "language": "C",
+      "stack": "Arduino, sensores originais, display, teclado matricial",
+      "repo": "",
+      "status": "Concluido"
+    }
+  ],
+  "linux": {
+    "distro": "NixOS 25.05 (Warbler)",
+    "kernel": "Linux 6.12.40",
+    "shell": "bash",
+    "terminal": "rio",
+    "wm": "I3WM",
+    "editor": "nvim",
+    "dotfiles": "github.com/oGustavo-Loper/nix-config"
+  },
+  "contact": {
+    "email": "theloper7@gmail.com",
+    "linkedin": "linkedin.com/in/gustavo-loper",
+    "github": "github.com/oGustavo-Loper",
+    "location": "Brasil"
+  }
+}

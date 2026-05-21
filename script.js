@@ -17,76 +17,11 @@ const TYPE_END_PAUSE_MS = 120;
 const LINK_TOKEN_PATTERN =
   /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|(?:https?:\/\/)?(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<]*)?/gi;
 
-const portfolioData = {
-  name: "Gustavo Loper",
-  role: "Desenvolvedor Front-end",
-  profile: {
-    photo: "./assets/GustavoLoper.png",
-    age: "25",
-    location: "Brasil",
-    focus: "Front-end / Linux / Performance",
-    handle: "gustavo@portfolio",
-    host: "NixOS Workstation",
-    language: "PT-BR",
-    studeny: "Engenharia de Computação 9/10",
-    formacao: "Analise e Desenvolvimento de Sistemas"
-  },
-  summary:
-    "Construo produtos web com foco em performance, UX e codigo limpo. Gosto de transformar ideias em interfaces e APIs escalaveis.",
-  skills: [
-    "JavaScript / TypeScript",
-    "React / Next.js",
-    "Node.js / APIs REST",
-    "PostgreSQL / Prisma",
-    "Testes automatizados",
-    "CI/CD e deploy cloud",
-  ],
-  projects: [
-    {
-      name: "Terminal Portfolio",
-      desc: "Portfolio interativo em formato de terminal Linux.",
-      language: "JavaScript",
-      stack: "HTML, CSS, JavaScript",
-      repo: "github.com/oGustavo-Loper/portfolio",
-      status: "Ativo",
-    },
-    {
-      name: "SaaS Dashboard",
-      desc: "Painel com metricas em tempo real e controle de acesso.",
-      language: "TypeScript",
-      stack: "Next.js, Node.js, PostgreSQL",
-      repo: "github.com/seu-usuario/saas-dashboard",
-      status: "Em evolucao",
-    },
-    {
-      name: "API de Catalogo",
-      desc: "API para catalogo de produtos com cache e busca full-text.",
-      language: "JavaScript",
-      stack: "Node.js, Express, Redis, PostgreSQL",
-      repo: "github.com/seu-usuario/api-catalogo",
-      status: "Concluido",
-    },
-  ],
-  linux: {
-    distro: "NixOS 25.05 (Warbler)",
-    kernel: "Linux 6.12.40",
-    shell: "bash",
-    terminal: "rio",
-    wm: "GNOME",
-    editor: "nano",
-    dotfiles: "github.com/oGustavo-Loper/nix-config",
-  },
-  contact: {
-    email: "theloper7@gmail.com",
-    linkedin: "linkedin.com/in/gustavo-loper",
-    github: "github.com/oGustavo-Loper",
-    location: "Brasil",
-  },
-};
+let portfolioData = null;
 
 const quickCommands = [
   { label: "help", command: "help" },
-  { label: "sobre", command: "sobre eu" },
+  { label: "sobre", command: "about" },
   { label: "skills", command: "skills" },
   { label: "projetos", command: "projetos" },
   { label: "linux", command: "linux" },
@@ -390,7 +325,7 @@ function helpResponse() {
     "Comandos disponiveis:",
     "",
     "help / ajuda        -> mostra os comandos",
-    "sobre eu            -> resumo sobre mim",
+    "about               -> resumo sobre mim",
     "skills              -> habilidades tecnicas",
     "projetos            -> projetos com linguagem e stack",
     "linux               -> configuracao do meu Linux",
@@ -403,17 +338,12 @@ function neofetchCardHtml() {
   const lines = [
     { key: "Nome", value: portfolioData.name },
     { key: "Idade", value: `${portfolioData.profile.age} anos` },
-    { key: "Formado em", value: `${portfolioData.profile.formacao}` },    
-    { key: "Estudante de", value: `${portfolioData.profile.studeny}` },
-    { key: "OS", value: portfolioData.linux.distro },
-    { key: "Host", value: portfolioData.profile.host },
-    { key: "Kernel", value: portfolioData.linux.kernel },
-    { key: "Shell", value: portfolioData.linux.shell },
-    { key: "Terminal", value: portfolioData.linux.terminal },
-    { key: "WM/DE", value: portfolioData.linux.wm },
-    { key: "Editor", value: portfolioData.linux.editor },
+    { key: "Formado em", value: `${portfolioData.profile.formacao}` },
+    { key: "Estudante de", value: `${portfolioData.profile.study}` },
     { key: "Role", value: portfolioData.role },
-    { key: "Foco", value: portfolioData.profile.focus },
+    { key: "Experiencia", value: portfolioData.experience.years },
+    { key: "Foco", value: portfolioData.experience.focus },
+    { key: "Interesses", value: portfolioData.interests.join(", ") },
     { key: "GitHub", value: portfolioData.contact.github },
     { key: "Local", value: portfolioData.profile.location },
   ];
@@ -445,16 +375,6 @@ function neofetchCardHtml() {
     `    <span class='nf-handle'>${escapeHtml(portfolioData.profile.handle)}</span>`,
     "    <span class='nf-divider'></span>",
     `    ${rowsHtml}`,
-    "    <span class='nf-palette'>",
-    "      <span class='nf-color c1'></span>",
-    "      <span class='nf-color c2'></span>",
-    "      <span class='nf-color c3'></span>",
-    "      <span class='nf-color c4'></span>",
-    "      <span class='nf-color c5'></span>",
-    "      <span class='nf-color c6'></span>",
-    "      <span class='nf-color c7'></span>",
-    "      <span class='nf-color c8'></span>",
-    "    </span>",
     "  </span>",
     "</span>",
   ].join("");
@@ -478,7 +398,7 @@ function projectsResponse() {
     lines.push(`   Descricao: ${project.desc}`);
     lines.push(`   Linguagem principal: ${project.language}`);
     lines.push(`   Stack: ${project.stack}`);
-    lines.push(`   Repo: ${project.repo}`);
+    if (project.repo) lines.push(`   Repo: ${project.repo}`);
     lines.push(`   Status: ${project.status}`);
     lines.push("");
   });
@@ -688,8 +608,19 @@ terminalOutput.addEventListener("click", (event) => {
 });
 
 
-buildQuickActions();
-setTerminalBusy(true);
-printWelcome().finally(() => {
-  setTerminalBusy(false);
-});
+async function init() {
+  try {
+    portfolioData = await fetch("./data.json").then((r) => r.json());
+  } catch {
+    portfolioData = {};
+    queueEntry("", ["Erro ao carregar dados do portfolio."], true);
+    return;
+  }
+  buildQuickActions();
+  setTerminalBusy(true);
+  printWelcome().finally(() => {
+    setTerminalBusy(false);
+  });
+}
+
+init();
