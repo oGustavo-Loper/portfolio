@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restauração de Telefone Público — Gustavo Loper</title>
+  <meta name="description" content="Restauração de um telefone público com Arduino, reaproveitando o display e o teclado originais, com mensagens da época e sons tocados por códigos digitados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Principal">
+      <a class="link muted" href="../#projetos">← Voltar para os projetos</a>
+      <a class="brand" href="../"><span class="brand__mark" aria-hidden="true">gl</span>Gustavo Loper</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="container">
+    <section class="case-hero">
+      <p class="eyebrow">Projetos / Hardware</p>
+      <h1>Restauração de Telefone Público</h1>
+      <p>Um telefone público trazido de volta à vida com Arduino, reaproveitando os sensores originais do aparelho.</p>
+      <dl class="case-meta">
+        <div><dt>Status</dt><dd class="accent">Concluído</dd></div>
+        <div><dt>Linguagem</dt><dd>C</dd></div>
+        <div><dt>Plataforma</dt><dd>Arduino Uno</dd></div>
+        <div><dt>Ano</dt><dd>2026</dd></div>
+      </dl>
+    </section>
+
+    <div class="before-after">
+      <figure>
+        <img src="../assets/orelhao-antes.webp" alt="O orelhão como chegou: pintura azul descascada, ferrugem e o painel de instruções manchado" width="1200" height="1600" fetchpriority="high">
+        <figcaption>Como chegou</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/orelhao-depois.webp" alt="O orelhão restaurado: pintura azul nova, painel limpo e o display mostrando 13:39:31 Boa tarde" width="1200" height="1600" loading="lazy" decoding="async">
+        <figcaption class="accent">Como ficou</figcaption>
+      </figure>
+    </div>
+
+    <section class="section case-split">
+      <div>
+        <span class="eyebrow">01 / Contexto</span>
+        <h2>Por que restaurar um orelhão</h2>
+      </div>
+      <div>
+        <p>Gosto de objetos antigos. Quando encontrei este aparelho caído na rua, não pensei duas vezes: levei para casa e decidi reformá-lo.</p>
+        <p>A ideia foi usar o que sei de eletrônica e programação para dar uma nova vida a ele. É uma brincadeira, porque o orelhão não se conecta a nenhuma linha, mas o teclado, o display e o som voltaram a funcionar.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="eyebrow">02 / Como funciona</span>
+      <h2 class="section-title" style="margin-top: 12px">Peças originais, controle novo</h2>
+      <div class="parts">
+        <div class="part"><span class="mono muted" style="font-size: 12px">entrada</span><h3>Teclado matricial</h3><p>Um Arduino Uno lê o teclado original, identifica qual tecla foi apertada e mostra no display.</p></div>
+        <div class="part"><span class="mono muted" style="font-size: 12px">saída</span><h3>Display</h3><p>Exibe mensagens da época, como “Conserve o orelhão”, além de horário, data e os números discados.</p></div>
+        <div class="part"><span class="mono muted" style="font-size: 12px">saída</span><h3>Áudio · DFPlayer</h3><p>Uma brincadeira: cada código digitado no teclado toca um som diferente.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="eyebrow">03 / Bastidores</span>
+      <h2 class="section-title" style="margin-top: 12px">Da bancada ao aparelho funcionando</h2>
+      <div class="bench">
+        <figure class="bench__tall">
+          <img src="../assets/orelhao-placa.webp" alt="Placa de circuito original do orelhão, modelo Daruma CC1, com os conectores do display, do gancho e do fone" width="800" height="1460" loading="lazy" decoding="async">
+          <figcaption>Placa original do aparelho (Daruma CC1)</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/orelhao-bancada.webp" alt="Arduino ligado por jumpers à placa do teclado matricial original" width="1600" height="738" loading="lazy" decoding="async">
+          <figcaption>Arduino lendo o teclado matricial original</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline poster="../assets/orelhao-teste-poster.webp" width="1280" height="592">
+            <source src="../assets/orelhao-teste.mp4" type="video/mp4">
+            <a href="../assets/orelhao-teste.mp4">Baixar o vídeo do teste</a>
+          </video>
+          <figcaption>Teste de bancada: display e teclado funcionando</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section case-split">
+      <div>
+        <span class="eyebrow">04 / Aprendizados</span>
+        <h2>O que ficou</h2>
+      </div>
+      <ul class="learned">
+        <li><strong>Maior desafio:</strong> descobrir o que cada pino da placa original fazia, sem nenhum esquemático.</li>
+        <li><strong>O que faria diferente:</strong> a leitura de cartão. Os cartões telefônicos da época eram mais finos e não consegui fazer o leitor funcionar, então ele saiu do projeto.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><span>© 2026 Gustavo Loper</span><span class="mono">feito à mão, sem framework</span></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* Transição "TV de tubo" entre o portfolio visual e o modo terminal.
+   Desligar: a tela fecha no meio, vira uma linha e some num ponto.
+   Ligar: a linha acende no meio e a tela abre. */
+.crt { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+.crt i { position: absolute; left: 0; right: 0; height: 50.5%; background: #000; }
+.crt i:first-child { top: 0; }
+.crt i:nth-child(2) { bottom: 0; }
+.crt b {
+  position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; opacity: 0;
+  background: #f2ffe9; box-shadow: 0 0 14px 3px rgb(139 227 106 / .75);
+}
+
+.crt--off i:first-child { animation: crt-close-top .32s cubic-bezier(.7, 0, .9, .4) both; }
+.crt--off i:nth-child(2) { animation: crt-close-bottom .32s cubic-bezier(.7, 0, .9, .4) both; }
+.crt--off b { animation: crt-line-off .3s .3s ease-in forwards; }
+@keyframes crt-close-top { from { translate: 0 -100%; } }
+@keyframes crt-close-bottom { from { translate: 0 100%; } }
+@keyframes crt-line-off {
+  0% { opacity: 1; transform: scaleX(1); }
+  80% { opacity: 1; transform: scaleX(.015); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+
+.crt--on i:first-child { animation: crt-open-top .42s .22s cubic-bezier(.2, .6, .3, 1) forwards; }
+.crt--on i:nth-child(2) { animation: crt-open-bottom .42s .22s cubic-bezier(.2, .6, .3, 1) forwards; }
+.crt--on b { animation: crt-line-on .6s ease-out forwards; }
+@keyframes crt-open-top { to { translate: 0 -100%; } }
+@keyframes crt-open-bottom { to { translate: 0 100%; } }
+@keyframes crt-line-on {
+  0% { opacity: 1; transform: scaleX(0); }
+  35% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}

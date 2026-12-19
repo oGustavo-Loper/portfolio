@@ -1,18 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio Terminal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gustavo Loper — Desenvolvedor Front-end</title>
+  <meta name="description" content="Gustavo Loper, desenvolvedor front-end com mais de 6 anos de experiência em React, Vue e SharePoint. Projetos, stack e contato.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./crt.css">
+  <!-- Visual do terminal: só liga no modo terminal (crt.js) -->
+  <link id="terminal-css" rel="stylesheet" href="./terminal.css" disabled>
+  <script src="./main.js" defer></script>
+  <script src="./crt.js" defer></script>
+</head>
+<body>
+  <div id="site">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Principal">
+      <a class="brand" href="#topo"><span class="brand__mark" aria-hidden="true">gl</span>Gustavo Loper</a>
+      <button class="nav__toggle" type="button" popovertarget="menu" aria-label="Abrir menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav__links" id="menu" popover>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#setup">Setup</a>
+        <a class="btn btn--sm btn--terminal" href="#terminal" data-crt>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+          Modo terminal
+        </a>
+        <a class="btn btn--sm" href="#contato">Fale comigo</a>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="dots" aria-label="Seções da página">
+    <a href="#topo" aria-current="true"><span>Início</span></a>
+    <a href="#projetos"><span>Projetos</span></a>
+    <a href="#sobre"><span>Sobre</span></a>
+    <a href="#setup"><span>Setup</span></a>
+    <a href="#contato"><span>Contato</span></a>
+  </nav>
+
+  <main id="conteudo">
+    <div id="topo" class="screen screen--intro">
+    <section class="container hero">
+      <div class="hero__text">
+        <p class="mono accent">~/gustavo $ Front-end · Linux · Performance</p>
+        <h1 class="hero__title" data-type>Interfaces rápidas, código enxuto e um pé no hardware.</h1>
+        <p class="hero__lead">Sou Gustavo Loper, desenvolvedor front-end há mais de 6 anos com React, Vue e SharePoint. Formado em Análise e Desenvolvimento de Sistemas, hoje curso Engenharia de Computação e passo o tempo livre entre NixOS, ESP32 e Raspberry Pi, além de aprender a automatizar meu dia a dia com IA.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projetos">
+            Ver projetos
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn" href="https://github.com/oGustavo-Loper" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            GitHub
+          </a>
+        </div>
+        <p class="hero__hint">Prefere a linha de comando? <a href="#terminal" data-crt>abrir o modo terminal</a></p>
+      </div>
+      <figure class="hero__photo">
+        <img src="./assets/GustavoLoper.webp" alt="Retrato de Gustavo Loper" width="400" height="400" fetchpriority="high">
+        <figcaption><span>NixOS · i3wm · nvim</span><span class="accent">Brasil</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="facts" aria-label="Resumo">
+      <div class="container facts__grid">
+        <div class="fact"><strong>+<span data-count="6">6</span> anos</strong><span>de front-end em produção</span></div>
+        <div class="fact"><strong>ADS</strong><span>Graduação em Análise e Desenvolvimento de Sistemas</span></div>
+        <div class="fact"><strong>Eng. Computação</strong><span>Graduação em andamento · 9º semestre</span></div>
+      </div>
+    </section>
+    </div>
+
+    <section id="projetos" class="container section screen">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 / Projetos</span>
+          <h2 class="section-title">Do navegador ao ferro de solda</h2>
+        </div>
+        <a class="link muted" href="https://github.com/oGustavo-Loper" target="_blank" rel="noopener">Todos os repositórios →</a>
+      </div>
+
+      <div class="projects">
+        <article class="card project">
+          <div class="project__meta"><span class="tag">TypeScript</span><span class="accent">Em desenvolvimento</span></div>
+          <h3>Fleet Platform</h3>
+          <p class="project__desc">Gestão de veículos multi-tenant que funciona offline: formulários entram numa fila no IndexedDB e sincronizam com a API quando a conexão volta, com validação de KM e eventos auditáveis.</p>
+          <p class="project__stack">React PWA · NestJS · GraphQL · PostgreSQL</p>
+          <div class="project__foot"><span>Página do projeto em breve</span><a class="link" href="https://fleetplatform.com.br" target="_blank" rel="noopener">fleetplatform.com.br ↗</a></div>
+        </article>
+        <article class="card project">
+          <div class="project__meta"><span class="tag">JavaScript</span><span class="accent">Ativo</span></div>
+          <h3>As Melhores Férias</h3>
+          <p class="project__desc">Descobre a melhor época para tirar férias juntando feriados e fins de semana, seguindo as regras da CLT: divisão em até 3 períodos, venda de 1/3, aviso de 30 dias e início fora dos 2 dias antes de feriado ou folga.</p>
+          <p class="project__stack">HTML · CSS · JavaScript · PWA offline · BrasilAPI · IBGE</p>
+          <div class="project__foot"><span>Página do projeto em breve</span><a class="link" href="https://ferias.gustavoloper.xyz" target="_blank" rel="noopener">ferias.gustavoloper.xyz ↗</a></div>
+        </article>
+        <article class="card project">
+          <div class="project__meta"><span class="tag">C · Arduino</span><span class="accent">Concluído</span></div>
+          <h3>Restauração de Telefone Público</h3>
+          <p class="project__desc">Um telefone público trazido de volta à vida com Arduino, reaproveitando as peças originais do aparelho: display, teclado matricial e áudio com DFPlayer.</p>
+          <p class="project__stack">Arduino Uno · Display e teclado originais · DFPlayer</p>
+          <div class="project__foot"><span>Fotos, vídeo e bastidores</span><a class="link" href="./projetos/orelhao.html">Ver projeto completo →</a></div>
+        </article>
+        <article class="card project">
+          <div class="project__meta"><span class="tag">TypeScript</span><span class="accent">Em desenvolvimento</span></div>
+          <h3>Balancê</h3>
+          <p class="project__desc">Estoque e controle financeiro para pequenos negócios de alimentação que compram insumos por peso, com segurança e LGPD tratadas desde o banco.</p>
+          <p class="project__stack">Next.js · GraphQL Yoga · Prisma · PostgreSQL</p>
+          <div class="project__foot"><span>Página do projeto em breve</span><a class="link" href="https://balance.gustavoloper.xyz" target="_blank" rel="noopener">balance.gustavoloper.xyz ↗</a></div>
+        </article>
+        <article class="card project">
+          <div class="project__meta"><span class="tag">Nix</span><span class="accent">Em evolução</span></div>
+          <h3>Nix-Config</h3>
+          <p class="project__desc">A configuração completa do meu computador, reprodutível e versionada com flakes.</p>
+          <p class="project__stack">Nix · flakes · i3wm</p>
+          <div class="project__foot"><span>Página do projeto em breve</span><a class="link" href="https://github.com/oGustavo-Loper/nix-config" target="_blank" rel="noopener">oGustavo-Loper/nix-config ↗</a></div>
+        </article>
+        <article class="card project">
+          <div class="project__meta"><span class="tag">JavaScript</span><span class="accent">Ativo</span></div>
+          <h3>Terminal Portfolio</h3>
+          <p class="project__desc">Portfolio interativo em formato de terminal Linux, em HTML, CSS e JavaScript puros.</p>
+          <p class="project__stack">HTML · CSS · JavaScript</p>
+          <div class="project__foot"><a class="link" href="#terminal" data-crt>Abrir o modo terminal</a><a class="link" href="https://github.com/oGustavo-Loper/portfolio" target="_blank" rel="noopener">oGustavo-Loper/portfolio ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sobre" class="container section about screen">
+      <div class="about__text">
+        <span class="eyebrow">02 / Sobre</span>
+        <h2 class="section-title">Front-end com cabeça de engenharia</h2>
+        <p>Trabalho com interfaces em React, Vue e SharePoint, e levo para o código o que aprendo na engenharia: medir antes de otimizar, entender a máquina por baixo e manter tudo reprodutível.</p>
+        <p>Fora do trabalho: Nix/NixOS, Arduino, ESP32, Raspberry Pi e automação do dia a dia com IA.</p>
+      </div>
+      <div class="about__stack">
+        <h3>Stack</h3>
+        <ul class="skills">
+          <li><span>JavaScript / TypeScript</span><span>linguagem</span></li>
+          <li><span>React / Next.js</span><span>front-end</span></li>
+          <li><span>Node.js / NestJS / REST</span><span>back-end</span></li>
+          <li><span>PostgreSQL</span><span>dados</span></li>
+          <li><span>HTML / CSS</span><span>base</span></li>
+          <li><span>Git</span><span>fluxo</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="setup" class="container section screen">
+      <span class="eyebrow">03 / Setup</span>
+      <h2 class="section-title" style="margin-top: 12px">Minha estação, declarada em código</h2>
+      <div class="term">
+        <div class="term__bar"><i></i><i></i><i></i><span>gustavo@nixos: ~</span></div>
+        <div class="term__body" data-print>
+          <p class="term__cmd"><span class="accent">gustavo@nixos</span>:<span class="nix">~</span>$ <span data-print-cmd>fastfetch</span></p>
+          <div class="fastfetch">
+            <svg class="fastfetch__logo" viewBox="0 0 86 80" aria-hidden="true"><path fill="currentColor" d="M21 2h7v2h-7zM43 2h9v2h-9zM60 2h7v2h-7zM20 4h9v2h-9zM44 4h9v2h-9zM59 4h9v2h-9zM21 6h9v2h-9zM45 6h9v2h-9zM58 6h9v2h-9zM22 8h9v2h-9zM46 8h9v2h-9zM57 8h9v2h-9zM23 10h9v2h-9zM47 10h18v2h-18zM24 12h9v2h-9zM48 12h16v2h-16zM25 14h9v2h-9zM49 14h14v2h-14zM11 16h36v2h-36zM50 16h12v2h-12zM73 16h2v2h-2zM10 18h38v2h-38zM51 18h10v2h-10zM72 18h4v2h-4zM9 20h40v2h-40zM52 20h9v2h-9zM71 20h6v2h-6zM8 22h42v2h-42zM53 22h9v2h-9zM70 22h8v2h-8zM54 24h9v2h-9zM69 24h9v2h-9zM22 26h9v2h-9zM55 26h9v2h-9zM68 26h9v2h-9zM21 28h9v2h-9zM56 28h8v2h-8zM67 28h9v2h-9zM20 30h9v2h-9zM57 30h6v2h-6zM66 30h9v2h-9zM19 32h9v2h-9zM58 32h4v2h-4zM65 32h9v2h-9zM18 34h9v2h-9zM59 34h2v2h-2zM64 34h9v2h-9zM1 36h25v2h-25zM63 36h22v2h-22zM0 38h25v2h-25zM62 38h24v2h-24zM0 40h24v2h-24zM61 40h25v2h-25zM1 42h22v2h-22zM60 42h25v2h-25zM13 44h9v2h-9zM25 44h2v2h-2zM59 44h9v2h-9zM12 46h9v2h-9zM24 46h4v2h-4zM58 46h9v2h-9zM11 48h9v2h-9zM23 48h6v2h-6zM57 48h9v2h-9zM10 50h9v2h-9zM22 50h8v2h-8zM56 50h9v2h-9zM9 52h9v2h-9zM22 52h9v2h-9zM55 52h9v2h-9zM8 54h9v2h-9zM23 54h9v2h-9zM8 56h8v2h-8zM24 56h9v2h-9zM36 56h40v2h-40zM9 58h6v2h-6zM25 58h9v2h-9zM37 58h38v2h-38zM10 60h4v2h-4zM25 60h10v2h-10zM38 60h36v2h-36zM11 62h2v2h-2zM24 62h12v2h-12zM39 62h34v2h-34zM23 64h14v2h-14zM56 64h9v2h-9zM22 66h16v2h-16zM57 66h9v2h-9zM21 68h18v2h-18zM58 68h9v2h-9zM20 70h9v2h-9zM31 70h9v2h-9zM59 70h9v2h-9zM19 72h9v2h-9zM32 72h9v2h-9zM60 72h9v2h-9zM18 74h9v2h-9zM33 74h9v2h-9zM61 74h9v2h-9zM19 76h7v2h-7zM34 76h9v2h-9zM62 76h7v2h-7z"/></svg>
+            <div class="fastfetch__info">
+              <p data-print-line><span class="accent">gustavo</span>@<span class="accent">nixos</span></p>
+              <p class="fastfetch__rule" data-print-line aria-hidden="true">-------------</p>
+              <dl>
+                <div data-print-line><dt>OS</dt><dd>NixOS 26.11 (Zokor) x86_64</dd></div>
+                <div data-print-line><dt>Kernel</dt><dd>Linux 6.18.53</dd></div>
+                <div data-print-line><dt>Shell</dt><dd>bash</dd></div>
+                <div data-print-line><dt>WM</dt><dd>i3wm</dd></div>
+                <div data-print-line><dt>Terminal</dt><dd>rio</dd></div>
+                <div data-print-line><dt>Editor</dt><dd>nvim</dd></div>
+                <div data-print-line><dt>Idioma</dt><dd>PT-BR</dd></div>
+                <div data-print-line><dt>Dotfiles</dt><dd><a class="link" href="https://github.com/oGustavo-Loper/nix-config" target="_blank" rel="noopener">github.com/oGustavo-Loper/nix-config</a></dd></div>
+              </dl>
+              <div class="fastfetch__colors" data-print-line aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <p class="term__cmd" data-print-line><span class="accent">gustavo@nixos</span>:<span class="nix">~</span>$ <span class="caret"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="container contact screen">
+      <span class="eyebrow">04 / Contato</span>
+      <h2 data-type>Tem um projeto em mente? Vamos conversar.</h2>
+      <div class="contact-grid">
+        <a class="card contact-card" href="mailto:theloper7@gmail.com">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span class="contact-card__label">E-mail</span>
+          <span class="contact-card__value">theloper7@gmail.com</span>
+        </a>
+        <a class="card contact-card" href="https://linkedin.com/in/gustavo-loper" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <span class="contact-card__label">LinkedIn</span>
+          <span class="contact-card__value">in/gustavo-loper</span>
+        </a>
+        <a class="card contact-card" href="https://github.com/oGustavo-Loper" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          <span class="contact-card__label">GitHub</span>
+          <span class="contact-card__value">oGustavo-Loper</span>
+        </a>
+        <a class="card contact-card" href="https://wa.me/5553984222231" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+          <span class="contact-card__label">WhatsApp</span>
+          <span class="contact-card__value">+55 (53) 98422-2231</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container"><span>© 2026 Gustavo Loper</span><span class="mono">feito à mão, sem framework</span></div>
+  </footer>
+  </div>
+
+  <!-- Modo terminal (mesma URL: /#terminal). terminal.js carrega na primeira abertura. -->
+  <div id="terminal-mode" hidden>
     <main class="scene">
       <div id="workspace" class="workspace">
         <section class="terminal-shell" aria-label="Terminal portfolio interativo">
@@ -37,7 +245,6 @@
                 spellcheck="false"
                 autocomplete="off"
                 aria-label="Digite um comando"
-                autofocus
               />
             </form>
           </div>
@@ -49,7 +256,6 @@
         </section>
       </div>
     </main>
-
-    <script src="./script.js"></script>
-  </body>
+  </div>
+</body>
 </html>

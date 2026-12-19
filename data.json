@@ -2,7 +2,7 @@
   "name": "Gustavo Loper",
   "role": "Desenvolvedor Front-end",
   "profile": {
-    "photo": "./assets/GustavoLoper.png",
+    "photo": "./assets/GustavoLoper.webp",
     "age": "25",
     "location": "Brasil",
     "focus": "Front-end / Linux / Performance",
@@ -15,52 +15,112 @@
   "interests": [
     "Nix / NixOS",
     "Arduino / ESP32",
-    "Raspberry Pi"
+    "Raspberry Pi",
+    "Automação do dia a dia com IA"
   ],
   "experience": {
-    "years": "+5 anos",
+    "years": "+6 anos",
     "focus": "Front-end com React, Vue e SharePoint"
   },
   "skills": [
-    "JavaScript / TypeScript",
-    "React / Next.js",
-    "Node.js / NestJS / APIs REST",
-    "PostgreSQL",
-    "HTML / CSS",
-    "Git"
+    {
+      "name": "JavaScript / TypeScript",
+      "area": "linguagem"
+    },
+    {
+      "name": "React / Next.js",
+      "area": "front-end"
+    },
+    {
+      "name": "Node.js / NestJS / APIs REST",
+      "area": "back-end"
+    },
+    {
+      "name": "PostgreSQL",
+      "area": "dados"
+    },
+    {
+      "name": "HTML / CSS",
+      "area": "base"
+    },
+    {
+      "name": "Git",
+      "area": "fluxo"
+    }
   ],
   "projects": [
     {
+      "name": "Fleet Platform",
+      "desc": "Gestão de veículos multi-tenant que funciona offline: formulários entram numa fila no IndexedDB e sincronizam com a API quando a conexão volta, com validação de KM e eventos auditáveis.",
+      "language": "TypeScript",
+      "stack": "React PWA, NestJS, GraphQL, PostgreSQL",
+      "repo": "",
+      "site": "fleetplatform.com.br",
+      "status": "Em desenvolvimento"
+    },
+    {
+      "name": "As Melhores Férias",
+      "desc": "Descobre a melhor época para tirar férias juntando feriados e fins de semana, seguindo as regras da CLT: divisão em até 3 períodos, venda de 1/3, aviso de 30 dias e início fora dos 2 dias antes de feriado ou folga.",
+      "language": "JavaScript",
+      "stack": "HTML, CSS, JavaScript, PWA offline, BrasilAPI, API do IBGE",
+      "repo": "github.com/oGustavo-Loper/AsMelhoresFerias",
+      "site": "ferias.gustavoloper.xyz",
+      "status": "Ativo"
+    },
+    {
+      "name": "Restauração de Telefone Público",
+      "desc": "Um telefone público trazido de volta à vida com Arduino, reaproveitando as peças originais do aparelho: display, teclado matricial e áudio com DFPlayer.",
+      "language": "C",
+      "stack": "Arduino Uno, display e teclado matricial originais, DFPlayer",
+      "repo": "",
+      "status": "Concluído",
+      "highlights": [
+        "Display original com mensagens da época",
+        "Teclado matricial lido pelo Arduino Uno",
+        "Sons por código digitado (DFPlayer)"
+      ],
+      "page": "projetos/orelhao.html",
+      "photos": {
+        "antes": "assets/orelhao-antes.webp",
+        "depois": "assets/orelhao-depois.webp",
+        "placa": "assets/orelhao-placa.webp",
+        "bancada": "assets/orelhao-bancada.webp",
+        "vídeo do teste": "assets/orelhao-teste.mp4"
+      },
+      "year": "2026"
+    },
+    {
+      "name": "Balancê",
+      "desc": "Estoque e controle financeiro para pequenos negócios de alimentação que compram insumos por peso, com segurança e LGPD tratadas desde o banco.",
+      "language": "TypeScript",
+      "stack": "Next.js, GraphQL Yoga, Prisma, PostgreSQL",
+      "repo": "",
+      "site": "balance.gustavoloper.xyz",
+      "status": "Em desenvolvimento"
+    },
+    {
       "name": "Nix-Config",
-      "desc": "Configuração do meu computador, utilizando flake.",
+      "desc": "A configuração completa do meu computador, reprodutível e versionada com flakes.",
       "language": "NIX",
       "stack": "Nix",
       "repo": "github.com/oGustavo-Loper/nix-config",
-      "status": "Em evolucao"
+      "status": "Em evolução"
     },
     {
       "name": "Terminal Portfolio",
-      "desc": "Portfolio interativo em formato de terminal Linux.",
+      "desc": "Portfolio interativo em formato de terminal Linux, em HTML, CSS e JavaScript puros.",
       "language": "JavaScript",
       "stack": "HTML, CSS, JavaScript",
       "repo": "github.com/oGustavo-Loper/portfolio",
       "status": "Ativo"
-    },
-    {
-      "name": "Restauração de Orelhão",
-      "desc": "Restauração de telefone publico com Arduino, reaproveitando os sensores originais do aparelho, display, teclado matricial, DFPlayer e leitor de cartão.",
-      "language": "C",
-      "stack": "Arduino, sensores originais, display, teclado matricial",
-      "repo": "",
-      "status": "Concluido"
     }
   ],
   "linux": {
-    "distro": "NixOS 25.05 (Warbler)",
-    "kernel": "Linux 6.12.40",
+    "distro": "NixOS 26.11 (Zokor)",
+    "kernel": "Linux 6.18.53",
     "shell": "bash",
     "terminal": "rio",
-    "wm": "I3WM",
+    "wm": "i3wm",
     "editor": "nvim",
     "dotfiles": "github.com/oGustavo-Loper/nix-config"
   },
@@ -68,6 +128,10 @@
     "email": "theloper7@gmail.com",
     "linkedin": "linkedin.com/in/gustavo-loper",
     "github": "github.com/oGustavo-Loper",
-    "location": "Brasil"
-  }
+    "location": "Brasil",
+    "whatsapp": "+55 (53) 98422-2231",
+    "whatsappLink": "wa.me/5553984222231"
+  },
+  "tagline": "Interfaces rápidas, código enxuto e um pé no hardware.",
+  "bio": "Trabalho com interfaces em React, Vue e SharePoint, e levo para o código o que aprendo na engenharia: medir antes de otimizar, entender a máquina por baixo e manter tudo reprodutível."
 }

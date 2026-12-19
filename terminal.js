@@ -27,6 +27,7 @@ const quickCommands = [
   { label: "linux", command: "linux" },
   { label: "contato", command: "contato" },
   { label: "clear", command: "clear" },
+  { label: "portfolio", command: "portfolio" },
 ];
 
 function normalizeCommand(value) {
@@ -136,6 +137,13 @@ function linkifyPlainTextLine(line) {
       html += escapeHtml(trailing);
       cursor = index + fullMatch.length;
       hasLinks = true;
+      continue;
+    }
+
+    // Nomes de tecnologia como Next.js e Node.js não são sites.
+    if (/\.js$/i.test(cleanToken)) {
+      html += escapeHtml(fullMatch);
+      cursor = index + fullMatch.length;
       continue;
     }
 
@@ -331,6 +339,7 @@ function helpResponse() {
     "linux               -> configuracao do meu Linux",
     "contato             -> links e contato",
     "clear               -> limpa o terminal",
+    "portfolio / exit    -> volta para o portfolio visual",
   ];
 }
 
@@ -381,12 +390,18 @@ function neofetchCardHtml() {
 }
 
 function aboutResponse() {
-  return [{ className: "neofetch-line", html: neofetchCardHtml() }, ""];
+  return [
+    { className: "neofetch-line", html: neofetchCardHtml() },
+    "",
+    `<span class='warn'>${escapeHtml(portfolioData.tagline)}</span>`,
+    portfolioData.bio,
+    "",
+  ];
 }
 
 function skillsResponse() {
   const lines = ["Habilidades:", ""];
-  portfolioData.skills.forEach((skill) => lines.push(`- ${skill}`));
+  portfolioData.skills.forEach((skill) => lines.push(`- ${skill.name} (${skill.area})`));
   return lines;
 }
 
@@ -398,7 +413,20 @@ function projectsResponse() {
     lines.push(`   Descricao: ${project.desc}`);
     lines.push(`   Linguagem principal: ${project.language}`);
     lines.push(`   Stack: ${project.stack}`);
+    if (project.highlights) lines.push(`   Destaques: ${project.highlights.join(", ")}`);
+    if (project.site) lines.push(`   Site: ${project.site}`);
+    if (project.siteNote) lines.push(`   Site: ${project.siteNote}`);
     if (project.repo) lines.push(`   Repo: ${project.repo}`);
+    if (project.photos) {
+      const photoLinks = Object.entries(project.photos)
+        .map(([label, src]) => `<a class='terminal-link' href='./${escapeHtml(src)}' target='_blank' rel='noopener'>${escapeHtml(label)}</a>`)
+        .join(" · ");
+      lines.push({ html: `   Fotos e vídeo: <span class='link-inline'>${photoLinks}</span>` });
+    }
+    if (project.page) {
+      lines.push({ html: `   Detalhes: <span class='link-inline'><a class='terminal-link' href='./${escapeHtml(project.page)}'>${escapeHtml(project.page)}</a></span>` });
+    }
+    if (project.year) lines.push(`   Ano: ${project.year}`);
     lines.push(`   Status: ${project.status}`);
     lines.push("");
   });
@@ -416,6 +444,7 @@ function linuxResponse() {
     `Terminal: ${portfolioData.linux.terminal}`,
     `WM/DE: ${portfolioData.linux.wm}`,
     `Editor: ${portfolioData.linux.editor}`,
+    `Idioma: ${portfolioData.profile.language}`,
     `Nix Config flake: ${portfolioData.linux.dotfiles}`,
   ];
 }
@@ -426,6 +455,7 @@ function contactResponse() {
     `Email: ${portfolioData.contact.email}`,
     `LinkedIn: ${portfolioData.contact.linkedin}`,
     `GitHub: ${portfolioData.contact.github}`,
+    `WhatsApp: ${portfolioData.contact.whatsapp} (${portfolioData.contact.whatsappLink})`,
     `Local: ${portfolioData.contact.location}`,
   ];
 }
@@ -453,12 +483,16 @@ function runCommand(rawCommand) {
     return { type: "response", lines: projectsResponse() };
   }
 
-  if (["linux", "config linux", "setup", "neofetch"].includes(command)) {
+  if (["linux", "config linux", "setup", "neofetch", "fastfetch"].includes(command)) {
     return { type: "response", lines: linuxResponse() };
   }
 
   if (["contato", "contact", "social"].includes(command)) {
     return { type: "response", lines: contactResponse() };
+  }
+
+  if (["portfolio", "exit", "sair", "gui", "site"].includes(command)) {
+    return { type: "exit", lines: ["Desligando o terminal... abrindo o portfolio."] };
   }
 
   if (["clear", "limpar", "cls"].includes(command)) {
@@ -494,6 +528,7 @@ function processCommand(command, trackHistory = true) {
   setTerminalBusy(true);
   queueEntry(command, result.lines).finally(() => {
     setTerminalBusy(false);
+    if (result.type === "exit") window.crtSwitch(false);
   });
 }
 

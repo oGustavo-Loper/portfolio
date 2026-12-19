@@ -32,7 +32,7 @@ function sendForbidden(response) {
 
 function resolvePath(urlPath) {
   const normalized = decodeURIComponent(urlPath.split("?")[0] || "/");
-  const requestPath = normalized === "/" ? "/index.html" : normalized;
+  const requestPath = normalized.endsWith("/") ? normalized + "index.html" : normalized;
   const relativePath = requestPath.replace(/^\/+/, "");
 
   if (relativePath.includes("..")) {
