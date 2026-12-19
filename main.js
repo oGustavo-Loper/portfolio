@@ -173,3 +173,107 @@ if (viewer) {
     if (event.target === viewer) viewer.close();
   });
 }
+
+// Blocos aparecem uma vez ao entrar na tela (subindo e clareando), com um pequeno
+// atraso entre vizinhos. Sem JS ou com movimento reduzido, tudo já aparece visível.
+const revealTargets = document.querySelectorAll(
+  ".fact, .section-head, .project, .about__text > *, .about__stack, #setup > *, .contact > *, .contact-card, " +
+  ".case-hero > *, .before-after figure, .bench figure, .case-split > *, .part, .learned li"
+);
+if (revealTargets.length && !reduceMotion && "IntersectionObserver" in window) {
+  const revealer = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      revealer.unobserve(entry.target);
+    }),
+    { rootMargin: "0px 0px -8% 0px" }
+  );
+  revealTargets.forEach((el) => {
+    const siblings = [...el.parentElement.children].filter((s) => s.matches(".fact, .project, .contact-card, .before-after figure, .bench figure, .part"));
+    const i = siblings.indexOf(el);
+    if (i > 0) el.style.setProperty("--reveal-delay", `${(i % 4) * 80}ms`);
+    el.classList.add("reveal");
+    revealer.observe(el);
+  });
+}
+
+// Carrossel de projetos: setas e estado (início/fim). A largura de um passo é um card + o espaço.
+const track = document.getElementById("lista-projetos");
+const carouselBtns = document.querySelectorAll(".carousel-btn");
+const carouselStep = () => track.querySelector(".project").offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+const carouselAt = () => ({
+  start: track.scrollLeft <= 2,
+  end: track.scrollLeft >= track.scrollWidth - track.clientWidth - 2,
+  active: track.scrollWidth > track.clientWidth + 2,
+});
+// O card mais perto do centro da faixa ganha .is-focus (fica maior e aceso).
+const updateCarousel = () => {
+  const at = carouselAt();
+  carouselBtns.forEach((b) => { b.disabled = b.dataset.dir === "-1" ? at.start : at.end; });
+  const box = track.getBoundingClientRect();
+  const middle = box.left + box.width / 2;
+  const dist = (card) => { const r = card.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - middle); };
+  const focus = [...track.querySelectorAll(".project")].sort((a, b) => dist(a) - dist(b)).slice(0, 1);
+  track.querySelectorAll(".project").forEach((card) => card.classList.toggle("is-focus", focus.includes(card)));
+};
+if (track) {
+  carouselBtns.forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: carouselStep() * b.dataset.dir })));
+  track.addEventListener("scroll", updateCarousel, { passive: true });
+  addEventListener("resize", updateCarousel);
+  updateCarousel();
+}
+
+// Telas grandes: cada giro da roda vai para a seção seguinte/anterior (como as páginas da Apple).
+// Em Projetos, a roda primeiro desliza os cards um por um; depois do último segue para a próxima seção.
+// Os giros durante a animação (e a inércia do touchpad) são engolidos. Se a seção atual for mais
+// alta que a tela, a roda rola normalmente até o fim dela antes de pular.
+const screens = [...document.querySelectorAll("#site .screen")];
+const pagedMedia = matchMedia("(min-width: 900px) and (min-height: 700px)");
+if (screens.length) {
+  let busyUntil = 0;
+  let animating = false;
+  const startAnimation = (target) => {
+    animating = true;
+    const done = () => { animating = false; busyUntil = performance.now() + 180; };
+    target.addEventListener("scrollend", done, { once: true });
+    setTimeout(() => animating && done(), 1200); // segurança, caso o scrollend não venha
+  };
+
+  addEventListener("wheel", (event) => {
+    if (!pagedMedia.matches || event.ctrlKey || Math.abs(event.deltaY) < 4) return;
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return; // arraste lateral: deixa o carrossel rolar sozinho
+    if (document.getElementById("site").hidden || document.querySelector("dialog[open], :popover-open")) return;
+
+    const now = performance.now();
+    if (animating || now < busyUntil) {
+      event.preventDefault();
+      if (!animating) busyUntil = now + 180; // inércia: espera a roda parar
+      return;
+    }
+
+    const down = event.deltaY > 0;
+    const header = document.querySelector(".site-header").offsetHeight;
+    const current = screens.reduce((best, el) =>
+      Math.abs(el.getBoundingClientRect().top - header) < Math.abs(best.getBoundingClientRect().top - header) ? el : best);
+
+    if (track && current.contains(track)) {
+      const at = carouselAt();
+      if (at.active && (down ? !at.end : !at.start)) {
+        event.preventDefault();
+        startAnimation(track);
+        track.scrollBy({ left: carouselStep() * (down ? 1 : -1) });
+        return;
+      }
+    }
+
+    const rect = current.getBoundingClientRect();
+    if (down ? rect.bottom > innerHeight + 2 : rect.top < header - 2) return;
+
+    const next = screens[screens.indexOf(current) + (down ? 1 : -1)];
+    if (!next) return;
+    event.preventDefault();
+    startAnimation(window);
+    next.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }, { passive: false });
+}
