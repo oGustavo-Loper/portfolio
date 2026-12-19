@@ -349,3 +349,23 @@ main.container { padding-bottom: 112px; }
   .project h3 { order: -1; }
   .project__foot { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
+
+/* Prévia ao vivo no card (só desktop): o site renderiza a 4× e é reduzido a 1/4 */
+.preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.preview iframe { position: absolute; top: 0; left: 0; width: 400%; height: 400%; border: 0; transform: scale(.25); transform-origin: 0 0; pointer-events: none; }
+.preview__open { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 12px; border: 0; background: transparent; cursor: zoom-in; }
+.preview__open span { padding: 6px 12px; border-radius: 999px; background: rgb(12 14 17 / .85); color: var(--text); font: 12px var(--font-mono); opacity: 0; transition: opacity .2s; }
+.preview__open:hover span, .preview__open:focus-visible span { opacity: 1; }
+@media (max-width: 760px) { .preview { display: none; } }
+
+/* Prévia expandida */
+.viewer { width: min(1400px, 100vw - 32px); height: calc(100dvh - 32px); max-width: none; max-height: none; padding: 0; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); color: var(--text); overflow: hidden; }
+.viewer[open] { display: flex; flex-direction: column; animation: viewer-in .25s cubic-bezier(.2, .7, .2, 1); }
+.viewer::backdrop { background: rgb(0 0 0 / .7); backdrop-filter: blur(4px); }
+.viewer__bar { display: flex; align-items: center; gap: 16px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); }
+.viewer__title { font: 600 16px var(--font-display); }
+.viewer__url { margin-right: auto; font-size: 13px; color: var(--muted); }
+.viewer__frame { flex: 1; width: 100%; border: 0; background: #fff; }
+html:has(.viewer[open]) { overflow: hidden; }
+@keyframes viewer-in { from { opacity: 0; scale: .97; } }
+@media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } .preview__open span { transition: none; } }

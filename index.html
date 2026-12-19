@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <link rel="stylesheet" href="./crt.css">
   <!-- Visual do terminal: só liga no modo terminal (crt.js) -->
   <link id="terminal-css" rel="stylesheet" href="./terminal.css" disabled>
-  <script src="./main.js" defer></script>
+  <script src="./main.js?v=2" defer></script>
   <script src="./crt.js" defer></script>
 </head>
 <body>
@@ -91,6 +91,10 @@
 
       <div class="projects">
         <article class="card project">
+          <div class="preview">
+            <iframe data-src="https://fleetplatform.com.br" title="Prévia de Fleet Platform" loading="lazy" tabindex="-1" aria-hidden="true" inert></iframe>
+            <button type="button" class="preview__open" data-preview="https://fleetplatform.com.br" data-title="Fleet Platform" aria-label="Expandir prévia de Fleet Platform"><span>Expandir prévia</span></button>
+          </div>
           <div class="project__meta"><span class="tag">TypeScript</span><span class="accent">Em desenvolvimento</span></div>
           <h3>Fleet Platform</h3>
           <p class="project__desc">Gestão de veículos multi-tenant que funciona offline: formulários entram numa fila no IndexedDB e sincronizam com a API quando a conexão volta, com validação de KM e eventos auditáveis.</p>
@@ -98,6 +102,10 @@
           <div class="project__foot"><span>Página do projeto em breve</span><a class="link" href="https://fleetplatform.com.br" target="_blank" rel="noopener">fleetplatform.com.br ↗</a></div>
         </article>
         <article class="card project">
+          <div class="preview">
+            <iframe data-src="https://ferias.gustavoloper.xyz" title="Prévia de As Melhores Férias" loading="lazy" tabindex="-1" aria-hidden="true" inert></iframe>
+            <button type="button" class="preview__open" data-preview="https://ferias.gustavoloper.xyz" data-title="As Melhores Férias" aria-label="Expandir prévia de As Melhores Férias"><span>Expandir prévia</span></button>
+          </div>
           <div class="project__meta"><span class="tag">JavaScript</span><span class="accent">Ativo</span></div>
           <h3>As Melhores Férias</h3>
           <p class="project__desc">Descobre a melhor época para tirar férias juntando feriados e fins de semana, seguindo as regras da CLT: divisão em até 3 períodos, venda de 1/3, aviso de 30 dias e início fora dos 2 dias antes de feriado ou folga.</p>
@@ -212,6 +220,15 @@
       </div>
     </section>
   </main>
+
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__bar">
+      <strong id="viewer-title" class="viewer__title"></strong>
+      <a class="link mono viewer__url" target="_blank" rel="noopener"></a>
+      <form method="dialog"><button class="btn btn--sm" aria-label="Fechar prévia">Fechar ✕</button></form>
+    </div>
+    <iframe class="viewer__frame" title="Prévia do projeto"></iframe>
+  </dialog>
 
 
   <footer class="site-footer">

@@ -142,3 +142,34 @@ menu?.addEventListener("beforetoggle", (event) => {
 menu?.addEventListener("click", (event) => {
   if (event.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover();
 });
+
+// Prévias dos projetos (só desktop): o iframe só recebe o endereço numa tela larga,
+// para o celular não baixar os sites à toa.
+if (matchMedia("(min-width: 761px)").matches) {
+  document.querySelectorAll(".preview iframe[data-src]").forEach((frame) => { frame.src = frame.dataset.src; });
+}
+
+// Prévia expandida: abre o site numa janela sobre o portfolio; ao fechar, volta a about:blank (para de rodar).
+const viewer = document.querySelector(".viewer");
+
+if (viewer) {
+  const frame = viewer.querySelector(".viewer__frame");
+  const title = viewer.querySelector(".viewer__title");
+  const url = viewer.querySelector(".viewer__url");
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-preview]");
+    if (!trigger) return;
+    title.textContent = trigger.dataset.title;
+    frame.title = `Prévia de ${trigger.dataset.title}`;
+    url.href = trigger.dataset.preview;
+    url.textContent = `${new URL(trigger.dataset.preview).host} ↗`;
+    frame.src = trigger.dataset.preview;
+    viewer.showModal();
+  });
+
+  viewer.addEventListener("close", () => frame.setAttribute("src", "about:blank"));
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+}
