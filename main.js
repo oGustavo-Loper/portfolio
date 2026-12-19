@@ -225,7 +225,7 @@ if (track) {
 }
 
 // Telas grandes: cada giro da roda vai para a seção seguinte/anterior (como as páginas da Apple).
-// Em Projetos, a roda primeiro desliza os cards um por um; depois do último segue para a próxima seção.
+// Com o mouse sobre os cards de projetos, a roda passa os cards (veja abaixo).
 // Os giros durante a animação (e a inércia do touchpad) são engolidos. Se a seção atual for mais
 // alta que a tela, a roda rola normalmente até o fim dela antes de pular.
 const screens = [...document.querySelectorAll("#site .screen")];
@@ -242,7 +242,7 @@ if (screens.length) {
 
   addEventListener("wheel", (event) => {
     if (!pagedMedia.matches || event.ctrlKey || Math.abs(event.deltaY) < 4) return;
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return; // arraste lateral: deixa o carrossel rolar sozinho
+    if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return; // rolagem lateral: fica com o carrossel
     if (document.getElementById("site").hidden || document.querySelector("dialog[open], :popover-open")) return;
 
     const now = performance.now();
@@ -257,7 +257,10 @@ if (screens.length) {
     const current = screens.reduce((best, el) =>
       Math.abs(el.getBoundingClientRect().top - header) < Math.abs(best.getBoundingClientRect().top - header) ? el : best);
 
-    if (track && current.contains(track)) {
+
+    // Mouse sobre os cards: a roda passa os cards. Nas pontas (primeiro card subindo,
+    // último descendo) ela libera e troca de seção, para ninguém ficar preso no carrossel.
+    if (track && event.target.closest?.("#lista-projetos")) {
       const at = carouselAt();
       if (at.active && (down ? !at.end : !at.start)) {
         event.preventDefault();
